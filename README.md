@@ -4,8 +4,8 @@ Two unit-level tables from culled livestock epidemics. Each row is one farm, wit
 
 | File | Outbreak | Units | Source | Licence of the source |
 |---|---|---|---|---|
-| `donnees/h7n7_pays_bas_2003_elevages.csv` | Highly pathogenic avian influenza H7N7, Netherlands, 2003 | 241 farms | Boender et al. (2007), Dataset S1 | Creative Commons Attribution |
-| `donnees/fmd_uk2001_durham_morelli2012_15_fermes.csv` | Foot-and-mouth disease, Durham area, United Kingdom, 2001 | 15 premises | Morelli et al. (2012), Data S4 | CC BY 4.0 |
+| `h7n7_pays_bas_2003_elevages.csv` | Highly pathogenic avian influenza H7N7, Netherlands, 2003 | 241 farms | Boender et al. (2007), Dataset S1 | Creative Commons Attribution |
+| `fmd_uk2001_durham_morelli2012_15_fermes.csv` | Foot-and-mouth disease, Durham area, United Kingdom, 2001 | 15 premises | Morelli et al. (2012), Data S4 | CC BY 4.0 |
 
 ## H7N7, Netherlands 2003
 
