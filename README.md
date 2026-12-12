@@ -1,59 +1,49 @@
-# Outbreak records used in "Detecting slower removal from infection-age snapshots in a branching epidemic model"
+# Infection and removal dates from two controlled epidemics
 
-This repository holds the two published outbreak records summarised in Section 7.1 of the manuscript
+Two unit-level tables from culled livestock epidemics. Each row is one farm, with an infection date (or a stated proxy for it) and a removal date.
 
-> O. Arezki, *Detecting slower removal from infection-age snapshots in a branching epidemic model* (in preparation),
+| File | Outbreak | Units | Source | Licence of the source |
+|---|---|---|---|---|
+| `donnees/h7n7_pays_bas_2003_elevages.csv` | Highly pathogenic avian influenza H7N7, Netherlands, 2003 | 241 farms | Boender et al. (2007), Dataset S1 | Creative Commons Attribution |
+| `donnees/fmd_uk2001_durham_morelli2012_15_fermes.csv` | Foot-and-mouth disease, Durham area, United Kingdom, 2001 | 15 premises | Morelli et al. (2012), Data S4 | CC BY 4.0 |
 
-and the programs that derive the quoted summaries. Section 7.4 of the manuscript calibrates a benchmark on the H7N7 delays; its numerical experiments rest on simulated data, and no statistical test is applied to the records themselves.
+## H7N7, Netherlands 2003
 
-## Contents
+Dataset S1 of Boender et al. (2007) gives, for each of the 241 infected farms, one status letter per day over 77 days: S susceptible, B infected that day, E latent, I infectious, R removed. The table here converts those letters into one row per farm and reproduces the source exactly (same counts of each letter over the 241 × 77 entries).
 
-| File | Content | Source | Licence of the source |
-|---|---|---|---|
-| `donnees/h7n7_pays_bas_2003_elevages.csv` | Avian influenza H7N7, Netherlands, 2003: infection day and cull day of 241 farms | Boender et al. (2007), Dataset S1 | Creative Commons Attribution |
-| `donnees/fmd_uk2001_durham_morelli2012_15_fermes.csv` | Foot-and-mouth disease, Durham, 2001: detection day, cull day and lesion age of 15 premises | Morelli et al. (2012), Data S4 | CC BY 4.0 |
-| `programmes/donnees_reelles.py` | Rebuilds both tables and prints the summaries of Section 7.1 | | |
-| `programmes/simulations_h7n7.py` | Simulates the benchmark calibrated on the H7N7 delays (Section 7.4) and prints its level and power; seeds 20261212-20261215 | | |
+Columns:
 
-## Summaries quoted in the manuscript
+- `farm`: row number of the farm in Dataset S1.
+- `infection_day`: day of the letter B (days run from 1 to 77; the source gives no calendar date for day 1). The authors set this day six days before mortality rose on the farm; it is not an observed date.
+- `first_infectious_day`: first day with letter I.
+- `cull_day`: first day with letter R; empty for farm 238, which has no R in the source.
+- `infectious_days_in_file`: number of days with letter I.
+- `infection_day_imputed`: True for farm 2 only, already infectious on day 1; its infection day is set to -1 from the B, E, I pattern of the file.
+- `not_removed_by_day_77`, `stray_E_inside_infectious_run`: flags for the two irregular farms (238 for both).
+- `days_infection_to_cull`: `cull_day` minus `infection_day` (computed here).
+- `period`: whether the farm was infected before or from the first cull day (day 16) on.
 
-| Quantity | Value |
-|---|---|
-| H7N7: farms infected from the first cull on, with a cull day | 189 |
-| H7N7: mean delay from assigned infection day to cull | 9.1 days |
-| H7N7: new infections from the first cull on, and culls | 190 and 240, ratio 0.79 |
-| Durham: mean delay from estimated infection date to cull, 15 premises | 9.0 days |
-| Coefficient of variation of the delay | 0.23 in both records |
-| Calibrated benchmark (Section 7.4): estimated level | 0.100 |
-| Calibrated benchmark: estimated power, conditional and common thresholds | 0.388 and 0.337 |
+## Foot-and-mouth disease, Durham area, 2001
 
-## Changes made to the source files
+Data S4 of Morelli et al. (2012) gives, for 15 premises of the Durham cluster of the 2001 epidemic, the location and the timing of detection and culling.
 
-- H7N7: the daily status letters of Dataset S1 (S susceptible, B infected that day, E latent, I infectious, R removed; 77 days) were converted into one row per farm. Farm 2 is already infectious on day 1 and its infection day is set to -1. Farm 238 has no cull day in the source. The table reproduces Dataset S1 exactly; the program checks the 241 × 77 entries.
-- Durham: columns were renamed, and calendar dates (day 0 = 19 February 2001), the estimated infection day and the delay from infection to cull were added.
+Columns from the source: `premise`, `latitude`, `longitude`, `day_detected`, `day_culled`, `lesion_age_days` (age of the oldest lesion at detection, in days).
 
-## Conventions
+Columns computed here:
 
-- H7N7: the infection day is set by the authors of the source, six days before mortality rose on the farm. The source gives no calendar date for day 1.
-- Durham: the infection day is the detection day minus the age of the oldest lesion minus five days of incubation, the dating rule of Cottam et al. (2008).
-- Both rules add a fixed duration, so the spread of the delay is understated.
+- `date_detected_derived`, `date_culled_derived`: calendar dates, with 19 February 2001 as day 0 of the source's day scale.
+- `day_infection_est`: `day_detected` minus `lesion_age_days` minus five days of incubation, the dating rule of Cottam et al. (2008).
+- `days_infection_to_cull`: `day_culled` minus `day_infection_est`.
 
-## Reproducing the tables and the summaries
+## Limitations
 
-```
-python programmes/donnees_reelles.py
-python programmes/simulations_h7n7.py
-```
+- Infection dates are never observed: both tables derive them from a dating rule with a fixed component (six days before increased mortality; lesion age plus five days of incubation). The spread of the delay from infection to removal is therefore understated.
+- The 15 Durham premises are a local cluster within the 2001 epidemic, not the whole epidemic.
 
-Python 3.9 or later with numpy and pandas.
+## References
 
-## Sources
-
-Each record remains under the licence of its source. Please cite the original publications.
+Each table remains under the licence of its source. Please cite the original publications.
 
 - Boender, G. J., T. J. Hagenaars, A. Bouma, G. Nodelijk, A. R. W. Elbers, M. C. M. de Jong and M. van Boven (2007), Risk maps for the spread of highly pathogenic avian influenza in poultry, PLoS Computational Biology, 3, e71. https://doi.org/10.1371/journal.pcbi.0030071. © 2007 Boender et al., Creative Commons Attribution licence.
 - Morelli, M. J., G. Thébaud, J. Chadœuf, D. P. King, D. T. Haydon and S. Soubeyrand (2012), A Bayesian inference framework to reconstruct transmission trees using epidemiological and genetic data, PLoS Computational Biology, 8, e1002768. https://doi.org/10.1371/journal.pcbi.1002768. © 2012 Morelli et al., CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
-
-Cited for its dating rule, without reproduction of its content:
-
-- Cottam, E. M., G. Thébaud, J. Wadsworth, J. Gloster, L. Mansley, D. J. Paton, D. P. King and D. T. Haydon (2008), Integrating genetic and epidemiological data to determine transmission pathways of foot-and-mouth disease virus, Proceedings of the Royal Society B: Biological Sciences, 275, 887-895. https://doi.org/10.1098/rspb.2007.1442. © 2008 The Royal Society.
+- Cottam, E. M., G. Thébaud, J. Wadsworth, J. Gloster, L. Mansley, D. J. Paton, D. P. King and D. T. Haydon (2008), Integrating genetic and epidemiological data to determine transmission pathways of foot-and-mouth disease virus, Proceedings of the Royal Society B: Biological Sciences, 275, 887-895. https://doi.org/10.1098/rspb.2007.1442. Cited for its dating rule; none of its content is reproduced here.
